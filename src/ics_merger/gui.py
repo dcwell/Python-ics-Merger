@@ -87,7 +87,7 @@ def run_gui():
 
     root = TkinterDnD.Tk()
     root.title("ICS Event Merger")
-    root.geometry("520x440")
+    root.geometry("520x470")
     root.minsize(420, 360)
 
     drop = tk.Label(
@@ -110,6 +110,12 @@ def run_gui():
     tk.Button(btns, text="Add files\u2026", command=browse).pack(side="left", padx=4)
     tk.Button(btns, text="Clear", command=clear).pack(side="left", padx=4)
     tk.Button(btns, text="Merge \u25B6", command=do_merge).pack(side="left", padx=4)
+
+    tk.Label(
+        root,
+        text="\U0001F512  Works offline \u00B7 your files never leave this computer",
+        fg="#77808f",
+    ).pack(pady=(0, 10))
 
     root.mainloop()
 

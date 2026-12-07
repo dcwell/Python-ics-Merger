@@ -1,15 +1,21 @@
 # 📅 ICS Event Merger
 
 [![CI](https://github.com/dcwell/Python-ics-Merger/actions/workflows/ci.yml/badge.svg)](https://github.com/dcwell/Python-ics-Merger/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.1-blue)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Privacy](https://img.shields.io/badge/privacy-100%25%20offline-brightgreen)
 
 Leveraging Copilot with prompt enginnering to make a quick `.ics` merger.
 
 A simple Python tool to merge multiple `.ics` calendar files into one or more combined files — perfect for importing into Google Calendar without duplicates.
 
 I made this because I use a booking system for certain appointments that gave me single `.ics` file downloads rather than connecting to a calendar service directly. In order to bulk import events into Google Calendar (because there is no way to mass drop `.ics` files into GCal at this time...) I had to merge all the files into one, then GCal would do the bulk import.
+
+> 🔒 **100% private — everything stays on your computer.** ICS Merger never connects to the
+> internet: no uploads, no accounts, no tracking, no update checks, and it never asks for network
+> access. It works with Wi-Fi turned off. Your calendars stay exactly where you put them.
+> [Details and how it was verified →](#-privacy)
 
 ---
 
@@ -47,12 +53,13 @@ No Python, no Terminal — just download, install, and double-click.
 
 **🖱️ Using it:** drag your `.ics` files (or a whole folder) into the window, click
 **Merge ▶**, choose where to save, then [import the result into Google Calendar](#-importing-into-google-calendar).
-Everything runs on your computer — your calendar files are never uploaded anywhere.
+🔒 Everything happens on your computer — no internet needed, nothing is uploaded ([Privacy](#-privacy)).
 
 ---
 
 ## ✅ Features
 
+- 🔒 **Fully offline & private** — nothing ever leaves your computer, no network access needed
 - 💻 **Double-click desktop app** for Mac and Windows — no Python needed
 - 🖱️ **Drag-and-drop GUI** — drop a pile of `.ics` files in and click merge
 - 📂 Merge all `.ics` files from a directory (CLI)
@@ -60,6 +67,30 @@ Everything runs on your computer — your calendar files are never uploaded anyw
 - 🔁 Safe to re-run (remembers already processed events)
 - 📦 Automatically splits large outputs into smaller files
 - 📍 Saves output to the directory you choose
+
+---
+
+## 🔒 Privacy
+
+ICS Merger is **fully local**. Your calendar files are read and written on your own computer and
+**nothing ever leaves it**.
+
+- 🚫 **No internet connection, ever** — no uploads, no cloud processing, no update checks.
+- 🙅 **No accounts, no sign-in, no tracking, no analytics, no ads.**
+- 🛡️ **No network permissions needed** — the app never asks for network access and doesn't
+  trigger firewall prompts, because it never opens a network connection.
+- 📁 **Your files stay where you put them** — your original `.ics` files are only read, never
+  changed. The merged files and the small duplicate-tracking file (`seen_events.json`) are saved
+  only in the folder you choose.
+
+The only time you need the internet is to download the app. Importing the merged file into
+Google Calendar is a separate step you do yourself, in your browser.
+
+**How this is verified:** the source code contains no networking code at all (the merge engine
+uses only Python's file handling and the [`icalendar`](https://pypi.org/project/icalendar/)
+parser). The packaged Mac app was also tested with macOS **blocking all network access** for it —
+it opened and merged calendars normally (while a control download under the same block failed).
+Check it yourself: turn off Wi-Fi and use the app — it works exactly the same.
 
 ---
 
@@ -352,6 +383,7 @@ git push origin v1.2.0
 
 | Version | Date       | Changes                                                                     |
 | ------- | ---------- | --------------------------------------------------------------------------- |
+| 1.2.1   | 2026-12-06 | Emphasize privacy: the app window, README and release notes state that everything runs offline and nothing leaves your computer. |
 | 1.2.0   | 2026-12-06 | Add double-click desktop apps: Mac `.dmg` (Apple Silicon + Intel) and Windows installer, built, self-tested and published by a release workflow; new app icon; drop-zone text now readable in macOS Dark Mode. |
 | 1.1.0   | 2026-06-21 | Add drag-and-drop GUI; adopt a `src/` package layout with `pyproject.toml` packaging, an `ics-merger` console script, pytest tests, and GitHub Actions CI. |
 | 1.0.0   | 2026-06-21 | Initial release: directory merge, dedup cache, and chunked output.          |

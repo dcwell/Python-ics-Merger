@@ -1,3 +1,7 @@
+> 🔒 **100% private — everything stays on your computer.** ICS Merger never connects to the internet:
+> no uploads, no accounts, no tracking, no update checks, and it never asks for network access.
+> It works with Wi-Fi turned off. [Privacy details →](https://github.com/dcwell/Python-ics-Merger#-privacy)
+
 ## ⬇️ Download
 
 | Your computer | Download this file |
@@ -32,4 +36,4 @@ The downloads are under **Assets** at the bottom of this page. Nothing else need
 2. Click **Merge ▶** and choose where to save.
 3. Import the `merged_events_*.ics` file into Google Calendar (**Settings → Import & export**).
 
-Everything runs on your computer; your calendar files are never uploaded anywhere.
+🔒 Everything happens on your computer — no internet needed, and your calendar files are never uploaded anywhere.
