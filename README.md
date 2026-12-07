@@ -1,7 +1,7 @@
 # 📅 ICS Event Merger
 
 [![CI](https://github.com/dcwell/Python-ics-Merger/actions/workflows/ci.yml/badge.svg)](https://github.com/dcwell/Python-ics-Merger/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.0-blue)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -13,8 +13,47 @@ I made this because I use a booking system for certain appointments that gave me
 
 ---
 
+## 💾 Download the app (no technical knowledge needed)
+
+No Python, no Terminal — just download, install, and double-click.
+
+| Your computer | Download |
+| --- | --- |
+| 🍎 **Mac with Apple chip** (M1, M2, M3, M4, …) | [**ICS-Merger-macOS-AppleSilicon.dmg**](https://github.com/dcwell/Python-ics-Merger/releases/latest/download/ICS-Merger-macOS-AppleSilicon.dmg) |
+| 🍎 **Mac with Intel chip** | [**ICS-Merger-macOS-Intel.dmg**](https://github.com/dcwell/Python-ics-Merger/releases/latest/download/ICS-Merger-macOS-Intel.dmg) |
+| 🪟 **Windows 10 / 11** | [**ICS-Merger-Windows-Setup.exe**](https://github.com/dcwell/Python-ics-Merger/releases/latest/download/ICS-Merger-Windows-Setup.exe) |
+
+> Not sure which Mac you have? Click the Apple menu  → **About This Mac** and look at
+> **Chip** (Apple) or **Processor** (Intel). All versions are on the
+> [Releases page](https://github.com/dcwell/Python-ics-Merger/releases).
+
+**🍎 Mac**
+
+1. Double-click the downloaded `.dmg` file.
+2. Drag **ICS Merger** onto the **Applications** folder in the window that opens.
+3. Open **Applications** and double-click **ICS Merger**.
+4. **First time only:** macOS says it can't verify the app (it isn't from the App Store).
+   Click **Done**, then open **System Settings → Privacy & Security**, scroll down to
+   *"ICS Merger" was blocked…* and click **Open Anyway**. Enter your Mac password and
+   click **Open**. After that it opens normally.
+
+**🪟 Windows**
+
+1. Double-click `ICS-Merger-Windows-Setup.exe`.
+2. If you see *"Windows protected your PC"*, click **More info → Run anyway**
+   (the app isn't code-signed).
+3. Click **Next → Install → Finish** — no administrator password needed.
+4. Start it any time from **Start menu → ICS Merger**.
+
+**🖱️ Using it:** drag your `.ics` files (or a whole folder) into the window, click
+**Merge ▶**, choose where to save, then [import the result into Google Calendar](#-importing-into-google-calendar).
+Everything runs on your computer — your calendar files are never uploaded anywhere.
+
+---
+
 ## ✅ Features
 
+- 💻 **Double-click desktop app** for Mac and Windows — no Python needed
 - 🖱️ **Drag-and-drop GUI** — drop a pile of `.ics` files in and click merge
 - 📂 Merge all `.ics` files from a directory (CLI)
 - 🧠 Smart deduplication (prevents duplicate events)
@@ -24,7 +63,10 @@ I made this because I use a booking system for certain appointments that gave me
 
 ---
 
-## 📦 Installation
+## 📦 Installation (run from source)
+
+> 💡 Just want to use it? Get the [desktop app](#-download-the-app-no-technical-knowledge-needed)
+> instead — this section is for running the Python code directly.
 
 > 🟢 **New to Python?** Just follow **Option A** below — copy each command into the
 > **Terminal** app and press Enter, one line at a time. You don't need to know any
@@ -171,9 +213,18 @@ Python-ics-Merger/
 │       ├── cli.py             # entry-point logic (main)
 │       ├── merger.py          # core engine — scanning, dedup cache, chunking
 │       └── gui.py             # drag-and-drop window (+ file-picker fallback)
+├── packaging/
+│   ├── build.py               # builds the desktop app + installer for this OS
+│   ├── app_entry.py           # desktop app entry point (+ --self-test mode)
+│   ├── ics_merger.spec        # PyInstaller recipe for the .app / .exe
+│   ├── windows/installer.iss  # Inno Setup script for the Windows installer
+│   ├── make_icons.py          # draws the app icon (icons/ is generated)
+│   └── RELEASE_NOTES.md       # install steps shown on every GitHub Release
 ├── tests/
 │   └── test_merger.py         # pytest unit tests
-├── .github/workflows/ci.yml   # CI: ruff lint + pytest matrix
+├── .github/workflows/
+│   ├── ci.yml                 # CI: ruff lint + pytest matrix
+│   └── release.yml            # builds, tests and publishes the installers
 ├── LICENSE
 └── README.md
 ```
@@ -250,6 +301,31 @@ Continuous integration (GitHub Actions) runs the same checks across Python 3.9,
 3.11, and 3.12 on every push and pull request — see
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
+### 📦 Building the desktop apps
+
+The installers are built by [PyInstaller](https://pyinstaller.org/) (the app) plus
+a `.dmg` on macOS or [Inno Setup 6](https://jrsoftware.org/isinfo.php) on Windows.
+Each OS builds its own installer:
+
+```bash
+pip install ".[app]"
+python packaging/build.py --test   # builds into dist/, then self-tests the installer
+```
+
+`--test` mounts the `.dmg` (or silently installs and uninstalls the Windows setup) and
+runs the app's `--self-test` mode, which loads the drag-and-drop library and merges
+sample calendars. To redraw the icon: `pip install pillow && python packaging/make_icons.py`.
+
+You normally don't build by hand: pushing a version tag runs
+[`.github/workflows/release.yml`](.github/workflows/release.yml), which builds and
+self-tests all three installers (Mac Apple Silicon, Mac Intel, Windows) and publishes
+them on a GitHub Release. Running that workflow manually from the **Actions** tab
+builds and tests without publishing.
+
+> The apps are not code-signed (that needs a paid Apple Developer account and a Windows
+> code-signing certificate), which is why first launch shows the one-time warnings
+> described in [Download the app](#-download-the-app-no-technical-knowledge-needed).
+
 ---
 
 ## 🏷️ Versioning
@@ -265,17 +341,18 @@ The version is single-sourced from `__version__` in `src/ics_merger/__init__.py`
 value, add a row to the changelog below, update the badge, and tag the release:
 
 ```bash
-git tag -a v1.1.0 -m "v1.1.0"
-git push origin v1.1.0
+git tag -a v1.2.0 -m "v1.2.0"
+git push origin v1.2.0
 ```
 
-> 💡 Pushing a tag lets you publish a matching **GitHub Release**, which then
-> appears automatically under the repository's **Releases** section.
+> 💡 Pushing a tag automatically builds the Mac and Windows installers and publishes
+> them as a **GitHub Release** under the repository's **Releases** section.
 
 ### 📜 Changelog
 
 | Version | Date       | Changes                                                                     |
 | ------- | ---------- | --------------------------------------------------------------------------- |
+| 1.2.0   | 2026-12-06 | Add double-click desktop apps: Mac `.dmg` (Apple Silicon + Intel) and Windows installer, built, self-tested and published by a release workflow; new app icon; drop-zone text now readable in macOS Dark Mode. |
 | 1.1.0   | 2026-06-21 | Add drag-and-drop GUI; adopt a `src/` package layout with `pyproject.toml` packaging, an `ics-merger` console script, pytest tests, and GitHub Actions CI. |
 | 1.0.0   | 2026-06-21 | Initial release: directory merge, dedup cache, and chunked output.          |
 

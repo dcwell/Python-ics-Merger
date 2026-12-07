@@ -93,7 +93,7 @@ def run_gui():
     drop = tk.Label(
         root,
         text="\U0001F4E5  Drag & drop .ics files (or folders) here",
-        relief="ridge", bd=2, height=4, bg="#f0f0f0",
+        relief="ridge", bd=2, height=4, bg="#f0f0f0", fg="#1f2a44",
     )
     drop.pack(fill="x", padx=12, pady=12)
     drop.drop_target_register(DND_FILES)
